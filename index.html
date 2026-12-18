@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3Q宇宙 - 首頁</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --set-bg-deep: #4b38c2;
+      --set-bg-mid: #5844D8;
+      --set-bg-dark: #372899;
+      --set-card: rgba(34, 24, 102, 0.88);
+      --set-surface: rgba(255, 255, 255, 0.08);
+      --set-accent-lime: #D8F285;
+      --set-accent-pink: #ed36b9;
+      --set-text: #FFFFFF;
+      --set-muted: #e2e8f0;
+      --set-border: rgba(255, 255, 255, 0.22);
+      --font-scale: 1;
+    }
+
+    body.light-mode {
+      --set-bg-deep: #eef2ff;
+      --set-bg-mid: #e0e7ff;
+      --set-bg-dark: #c7d2fe;
+      --set-card: rgba(255, 255, 255, 0.94);
+      --set-surface: rgba(88, 68, 216, 0.07);
+      --set-accent-lime: #a3e635;
+      --set-text: #1e1b4b;
+      --set-muted: #475569;
+      --set-border: rgba(88, 68, 216, 0.2);
+    }
+
+    body.large-text {
+      --font-scale: 1.15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #161844;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    /* ================= 首頁主畫面樣式 ================= */
+    .hero-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: calc(100vh * (16 / 9));
+      max-height: calc(100vw * (9 / 16));
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+    }
+
+    .hotspot {
+      position: absolute;
+      display: block;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hotspot:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+      transform: scale(1.03);
+    }
+
+    .hotspot:active {
+      transform: scale(0.98);
+    }
+
+    /* 6 個按鈕的百分比座標與大小（有登入按鈕版） */
+    .btn-hardware { top: 25%; left: 17%; width: 14%; height: 41%; }
+    .btn-share    { top: 56%; left: 33%; width: 17%; height: 39%; }
+    .btn-drawing  { top: 24%; left: 47%; width: 21%; height: 43%; }
+    .btn-login    { top: 23%; left: 76%; width: 15%; height: 18%; }
+    .btn-settings { top: 47%; left: 69%; width: 14%; height: 20%; }
+    .btn-other    { top: 71%; left: 75%; width: 15%; height: 20%; }
+
+    /* ================= 共用彈出視窗遮罩 ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 13, 41, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 900;
+      padding: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 244, 184, 0.6);
+      background: rgba(22, 24, 68, 0.85);
+      color: #FFF4B8;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background-color: #FFF4B8;
+      color: #161844;
+      transform: rotate(90deg);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= 1. 軟/硬體使用法（12116.html 整合視窗） ================= */
+    .hw-container {
+      background-color: #5844D8;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(216, 242, 133, 0.16), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(237, 54, 185, 0.22), transparent 38%),
+        radial-gradient(circle at 80% 82%, rgba(125, 211, 252, 0.18), transparent 40%),
+        linear-gradient(160deg, #4b38c2 0%, #5844D8 50%, #372899 100%);
+      border: 2px solid rgba(216, 242, 133, 0.55);
+      border-radius: 28px;
+      width: 95vw;
+      max-width: 1060px;
+      height: 88vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      padding: 36px 28px 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .hw-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 10% 18%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(2.5px 2.5px at 26% 72%, rgba(216, 242, 133, 0.9), transparent),
+        radial-gradient(2px 2px at 52% 12%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(2px 2px at 74% 34%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(3px 3px at 88% 22%, rgba(216, 242, 133, 0.85), transparent),
+        radial-gradient(2px 2px at 92% 68%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(2px 2px at 42% 88%, rgba(255, 255, 255, 0.7), transparent);
+    }
+
+    .hw-planet-deco {
+      position: absolute;
+      top: -40px;
+      right: -30px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ecfccb, #bef264 55%, #4d7c0f 100%);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hw-planet-deco::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 54px;
+      border: 3px solid rgba(216, 242, 133, 0.6);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-20deg);
+    }
+
+    .hw-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-bottom: 120px;
+    }
+
+    .hw-header-art {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .hw-header-art img {
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.25));
+    }
+
+    .hw-list-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 2px;
+      border: 1px solid #999999;
+      table-layout: fixed;
+    }
+
+    .hw-num-cell {
+      width: 26%;
+      height: 53px;
+      background-color: #FFF0A6;
+      color: #29245B;
+      text-align: center;
+      vertical-align: middle;
+      font-family: "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: normal;
+    }
+
+    .hw-content-cell {
+      background-color: #FFFFFF;
+      color: #444444;
+      height: 53px;
+      padding: 0;
+      vertical-align: middle;
+    }
+
+    .hw-row-link {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 53px;
+      padding: 0 12px;
+      text-decoration: none;
+      color: #444444;
+      font-size: 16px;
+      font-weight: normal;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .hw-row-link:hover {
+      background-color: #FFF8D5;
+      color: #5844D8;
+      font-weight: bold;
+    }
+
+    .hw-home-fab {
+      position: fixed;
+      left: 36px;
+      bottom: 36px;
+      z-index: 950;
+      width: 104px;
+      height: 104px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: rgba(34, 24, 102, 0.92);
+      border: 3px solid #D8F285;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(216, 242, 133, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hw-home-fab:hover {
+      transform: scale(1.08);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55), 0 0 28px rgba(216, 242, 133, 0.65);
+    }
+
+    .hw-home-fab img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    /* ================= 2. 繪圖技巧（1215_2.html 整合視窗） ================= */
+    .draw-container {
+      background-color: #5844D8;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(216, 242, 133, 0.16), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(237, 54, 185, 0.22), transparent 38%),
+        radial-gradient(circle at 80% 82%, rgba(125, 211, 252, 0.18), transparent 40%),
+        linear-gradient(160deg, #4b38c2 0%, #5844D8 50%, #372899 100%);
+      border: 2px solid rgba(216, 242, 133, 0.55);
+      border-radius: 28px;
+      width: 95vw;
+      max-width: 1060px;
+      height: 88vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      padding: 36px 28px 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .draw-header-art {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .draw-header-art img {
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.25));
+    }
+
+    .draw-list-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 12px;
+    }
+
+    .draw-list-table tr {
+      transition: transform 0.18s ease;
+    }
+
+    .draw-list-table tr:hover {
+      transform: translateX(6px);
+    }
+
+    .draw-num-cell {
+      width: 130px;
+      height: 58px;
+      background-color: #D8F285;
+      color: #2B286E;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 900;
+      border-radius: 18px 0 0 18px;
+      box-shadow: 0 6px 16px rgba(24, 18, 74, 0.28);
+    }
+
+    .draw-content-cell {
+      background-color: #FFFFFF;
+      color: #2E2E48;
+      border-radius: 0 18px 18px 0;
+      box-shadow: 0 6px 16px rgba(24, 18, 74, 0.28);
+      padding: 0;
+    }
+
+    .draw-row-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      text-decoration: none;
+      color: #2E2E48;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 0 18px 18px 0;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .draw-row-link:hover {
+      background-color: #f3f7e2;
+      color: #5844D8;
+    }
+
+    .draw-badge-watch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background-color: #5844D8;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .draw-row-link:hover .draw-badge-watch {
+      background-color: #ed36b9;
+    }
+
+    /* ================= 3. 圖像分享（看看其他創作者）內嵌視窗 ================= */
+    .share-container {
+      background-color: #2D27AF;
+      border: 2px solid rgba(255, 244, 184, 0.45);
+      border-radius: 28px;
+      width: 95vw;
+      max-width: 1260px;
+      height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 44px 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .back-home-btn {
+      position: fixed;
+      left: 36px;
+      bottom: 36px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .back-home-btn img {
+      width: 92px;
+      height: auto;
+      display: block;
+      mix-blend-mode: screen;
+    }
+
+    .back-home-btn:hover {
+      transform: translateY(-4px) scale(1.06);
+      filter: drop-shadow(0 6px 14px rgba(237, 54, 185, 0.55));
+    }
+
+    .share-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-right: 48px;
+    }
+
+    .share-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .share-page-title {
+      color: #ED36B9;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      color: #111827;
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .search-input {
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      width: 220px;
+      background: transparent;
+      color: #111827;
+      font-family: inherit;
+    }
+
+    .clear-search-btn {
+      border: none;
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .clear-search-btn:hover {
+      background-color: #cbd5e1;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 200px;
+      gap: 28px;
+      align-items: center;
+      width: 100%;
+      margin: 16px auto;
+    }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: #ED36B9;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #cbd5e1;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+    }
+
+    .card-outer {
+      position: relative;
+      background-color: #232c7d;
+      border-radius: 42px;
+      padding: 18px;
+    }
+
+    .alien-badge {
+      position: absolute;
+      top: -24px;
+      right: 12px;
+      width: 56px;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      background-color: #e9fbf5;
+      color: #111827;
+      border-radius: 32px;
+      padding: 18px 16px 20px;
+      text-align: center;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .artwork {
+      width: 100%;
+      max-width: 210px;
+      height: 185px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+
+    .tag {
+      background-color: #cbd5e1;
+      color: #1e293b;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tag:hover {
+      background-color: #f9a8d4;
+    }
+
+    .caption {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .empty-tip {
+      grid-column: span 2;
+      text-align: center;
+      background-color: rgba(35, 44, 125, 0.75);
+      border-radius: 32px;
+      padding: 48px 24px;
+      font-size: 1.1rem;
+      color: #fff2b2;
+    }
+
+    .create-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .create-title {
+      color: #ED36B9;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .plus-btn {
+      width: 150px;
+      height: 150px;
+      border: none;
+      border-radius: 34px;
+      background-color: #dfd8cc;
+      color: #525252;
+      font-size: 5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .plus-btn:hover {
+      transform: scale(1.05);
+      background-color: #ece6dc;
+    }
+
+    .pager {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      margin-top: 8px;
+      padding-bottom: 16px;
+    }
+
+    .arrow-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 14px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: none;
+      background-color: #64748b;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background-color: #e2e8f0;
+    }
+
+    .post-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 12, 45, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 1100;
+    }
+
+    .post-modal-backdrop.open {
+      display: flex;
+    }
+
+    .post-modal-card {
+      background: #e9fbf5;
+      color: #111827;
+      border-radius: 28px;
+      padding: 26px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .post-modal-card h3 {
+      color: #2D27AF;
+      margin-bottom: 16px;
+      font-size: 1.35rem;
+    }
+
+    .field {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .field input {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: #cbd5e1;
+      color: #1e293b;
+    }
+
+    .btn-submit-post {
+      background: #ED36B9;
+      color: #ffffff;
+    }
+
+    .btn-submit-post:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ================= 4. 3Q 宇宙補給站（團隊 / FAQ / 回饋） ================= */
+    .about-box {
+      background-color: #1D2057;
+      border: 2px solid rgba(255, 244, 184, 0.45);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 1040px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 34px 32px 32px;
+      position: relative;
+      color: #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .modal-header h2 {
+      font-size: 2rem;
+      color: #FFF4B8;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .modal-header p {
+      font-size: 0.98rem;
+      color: #D8DDF8;
+    }
+
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #D8DDF8;
+      border: 1.5px solid rgba(255, 244, 184, 0.3);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 244, 184, 0.18);
+      color: #FFF4B8;
+    }
+
+    .tab-btn.active {
+      background: #FFF4B8;
+      color: #161844;
+      border-color: #FFF4B8;
+      box-shadow: 0 0 15px rgba(255, 244, 184, 0.35);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .member-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 22px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 244, 184, 0.6);
+    }
+
+    .planet-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #161844;
+      box-shadow: inset -6px -6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .planet-orange { background: radial-gradient(circle at 30% 30%, #FFF3A8, #FF9E2C 60%, #E05A00); }
+    .planet-blue   { background: radial-gradient(circle at 30% 30%, #B8F2FF, #4FA8FF 60%, #2359B8); }
+    .planet-green  { background: radial-gradient(circle at 30% 30%, #E6FFAD, #8CD64B 60%, #4E8A24); }
+
+    .member-name {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #FFF4B8;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .member-tag {
+      font-size: 0.8rem;
+      color: #161844;
+      background-color: #FFF4B8;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .member-bio {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: #EAEFFF;
+      text-align: justify;
+    }
+
+    .member-bio p + p {
+      margin-top: 10px;
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(255, 244, 184, 0.55);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .faq-question {
+      padding: 16px 22px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #FFF4B8;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-question::after {
+      content: "＋";
+      font-size: 1.2rem;
+      color: #FFF4B8;
+      margin-left: 12px;
+    }
+
+    .faq-item[open] .faq-question::after {
+      content: "－";
+    }
+
+    .faq-answer {
+      padding: 12px 22px 18px;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #EAEFFF;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .feedback-form {
+      max-width: 620px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 22px;
+      padding: 26px 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #FFF4B8;
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background-color: rgba(22, 24, 68, 0.75);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: #FFF4B8;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 105px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 50px;
+      background-color: #FFF4B8;
+      color: #161844;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .feedback-success {
+      display: none;
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .feedback-success h3 {
+      color: #FFF4B8;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .feedback-success p {
+      color: #D8DDF8;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .contact-footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 244, 184, 0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: #D8DDF8;
+    }
+
+    .contact-email {
+      color: #FFF4B8;
+      font-weight: bold;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 244, 184, 0.6);
+      padding-bottom: 2px;
+    }
+
+    .btn-copy-email {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFF4B8;
+      border: 1px solid rgba(255, 244, 184, 0.35);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-copy-email:hover {
+      background: #FFF4B8;
+      color: #161844;
+    }
+
+    /* ================= 5. 網頁設定（設定.html 整合視窗） ================= */
+    .set-container {
+      background-color: var(--set-bg-mid);
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(216, 242, 133, 0.16), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(237, 54, 185, 0.22), transparent 38%),
+        radial-gradient(circle at 80% 82%, rgba(125, 211, 252, 0.18), transparent 40%),
+        linear-gradient(160deg, var(--set-bg-deep) 0%, var(--set-bg-mid) 52%, var(--set-bg-dark) 100%);
+      border: 2px solid var(--set-accent-lime);
+      border-radius: 28px;
+      width: 95vw;
+      max-width: 860px;
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+      color: var(--set-text);
+      padding: 34px 28px 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .set-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding-bottom: 100px;
+    }
+
+    .set-banner {
+      background: linear-gradient(135deg, rgba(237, 54, 185, 0.24), rgba(216, 242, 133, 0.16), var(--set-card));
+      border: 2px solid var(--set-accent-lime);
+      border-radius: 26px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .set-banner h1 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .set-banner p {
+      color: var(--set-muted);
+      font-size: 0.95rem;
+    }
+
+    .setting-card {
+      background: var(--set-card);
+      border: 1px solid var(--set-border);
+      border-radius: 22px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .setting-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--set-accent-lime);
+      margin-bottom: 4px;
+    }
+
+    body.light-mode .setting-title {
+      color: #4338ca;
+    }
+
+    .setting-desc {
+      font-size: 0.88rem;
+      color: var(--set-muted);
+      margin-bottom: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--set-border);
+      background: var(--set-surface);
+      color: var(--set-text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .opt-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .opt-btn.active {
+      background: var(--set-accent-lime);
+      border-color: var(--set-accent-lime);
+      color: #2B286E;
+    }
+
+    .volume-box {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .volume-box input[type="range"] {
+      flex: 1;
+      accent-color: var(--set-accent-lime);
+      cursor: pointer;
+    }
+
+    .actions-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .reset-btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--set-border);
+      background: var(--set-card);
+      color: var(--set-text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .reset-btn:hover {
+      background: var(--set-accent-pink);
+      border-color: var(--set-accent-pink);
+      color: #ffffff;
+    }
+
+    .set-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      z-index: 1200;
+      background: #2B286E;
+      color: #D8F285;
+      border: 1px solid #D8F285;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .set-toast.show {
+      opacity: 1;
+    }
+
+    /* ================= 6. 會員登入／註冊（Untitled-2.html 整合視窗） ================= */
+    .login-container {
+      background-color: #4449B1;
+      border: 2px solid rgba(255, 244, 184, 0.45);
+      border-radius: 28px;
+      width: 95vw;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+      color: #333;
+      padding: 0 0 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .login-header {
+      background: #567c60;
+      color: white;
+      padding: 20px 72px 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 26px 26px 0 0;
+    }
+
+    .login-header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .login-inner {
+      padding: 28px 28px 16px;
+    }
+
+    .login-panel {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      color: #339324;
+    }
+
+    .login-panel h2 {
+      margin-bottom: 14px;
+      color: #339324;
+    }
+
+    .login-panel input {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .login-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 11px 20px;
+      cursor: pointer;
+      background: #567c60;
+      color: white;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .login-btn:hover {
+      opacity: 0.85;
+    }
+
+    .login-logout {
+      background: #777;
+    }
+
+    .login-switch {
+      background: transparent;
+      color: #567c60;
+      padding: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-family: inherit;
+      font-weight: bold;
+    }
+
+    .login-switch:hover {
+      text-decoration: underline;
+    }
+
+    #loginMessage {
+      color: #c0392b;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    #loginSuccessMessage {
+      color: #567c60;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    /* ================= 淺色模式同步套用到所有彈出視窗 ================= */
+
+    /* 1. 軟/硬體使用法 & 2. 繪圖技巧 視窗 */
+    body.light-mode .hw-container,
+    body.light-mode .draw-container {
+      background-color: #EEF2FF;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(163, 230, 53, 0.2), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(237, 54, 185, 0.14), transparent 38%),
+        linear-gradient(160deg, #F5F7FF 0%, #E0E7FF 52%, #C7D2FE 100%);
+      border-color: #6366F1;
+      color: #1E1B4B;
+    }
+
+    body.light-mode .hw-num-cell {
+      background-color: #FEF08A;
+      color: #1E1B4B;
+    }
+
+    body.light-mode .draw-num-cell {
+      background-color: #BEF264;
+      color: #1E1B4B;
+    }
+
+    body.light-mode .hw-home-fab {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #6366F1;
+    }
+
+    /* 3. 圖像分享（看看其他創作者）視窗 */
+    body.light-mode .share-container {
+      background-color: #E0E7FF;
+      border-color: #6366F1;
+      color: #1E1B4B;
+    }
+
+    body.light-mode .card-outer {
+      background-color: #C7D2FE;
+    }
+
+    body.light-mode .card-inner {
+      background-color: #FFFFFF;
+      color: #1E1B4B;
+      border: 1px solid #C7D2FE;
+    }
+
+    body.light-mode .arrow-btn {
+      color: #312E81;
+    }
+
+    body.light-mode .dot {
+      background-color: #94A3B8;
+    }
+
+    body.light-mode .dot.active {
+      background-color: #312E81;
+    }
+
+    /* 4. 3Q 宇宙補給站（團隊 / FAQ / 回饋）視窗 */
+    body.light-mode .about-box {
+      background-color: #F8FAFC;
+      border-color: #6366F1;
+      color: #1E1B4B;
+    }
+
+    body.light-mode .modal-header h2,
+    body.light-mode .member-name,
+    body.light-mode .faq-question,
+    body.light-mode .form-group label,
+    body.light-mode .contact-email {
+      color: #3730A3;
+    }
+
+    body.light-mode .modal-header p,
+    body.light-mode .member-bio,
+    body.light-mode .faq-answer,
+    body.light-mode .contact-footer {
+      color: #334155;
+    }
+
+    body.light-mode .member-card,
+    body.light-mode .faq-item,
+    body.light-mode .feedback-form {
+      background-color: #FFFFFF;
+      border-color: #CBD5E1;
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.08);
+    }
+
+    body.light-mode .tab-btn {
+      background-color: #E2E8F0;
+      color: #334155;
+      border-color: #CBD5E1;
+    }
+
+    body.light-mode .tab-btn.active {
+      background-color: #4F46E5;
+      color: #FFFFFF;
+      border-color: #4F46E5;
+    }
+
+    body.light-mode .form-control {
+      background-color: #F8FAFC;
+      color: #1E1B4B;
+      border-color: #CBD5E1;
+    }
+
+    body.light-mode .btn-copy-email {
+      background-color: #E0E7FF;
+      color: #3730A3;
+      border-color: #818CF8;
+    }
+
+    /* 5. 會員登入視窗淺色模式 */
+    body.light-mode .login-container {
+      background-color: #E0E7FF;
+      border-color: #6366F1;
+    }
+
+    /* 彈窗右上角關閉按鈕 */
+    body.light-mode .modal-close {
+      background-color: #FFFFFF;
+      color: #3730A3;
+      border-color: #6366F1;
+    }
+
+    body.light-mode .modal-close:hover {
+      background-color: #4F46E5;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 900px) {
+      .board-grid, .team-grid {
+        grid-template-columns: 1fr;
+      }
+      .empty-tip {
+        grid-column: span 1;
+      }
+      .share-container {
+        padding: 22px 18px 110px;
+      }
+      .back-home-btn {
+        left: 20px;
+        bottom: 20px;
+      }
+      .back-home-btn img {
+        width: 74px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hw-num-cell, .draw-num-cell {
+        width: 72px;
+        font-size: 20px;
+      }
+      .hw-row-link {
+        padding: 12px 8px;
+        font-size: 14px;
+      }
+      .draw-row-link {
+        padding: 12px 14px;
+        font-size: 16px;
+      }
+      .hw-home-fab {
+        width: 84px;
+        height: 84px;
+        left: 20px;
+        bottom: 20px;
+      }
+      .hw-home-fab img {
+        width: 70px;
+        height: 70px;
+      }
+    }
+  </style>
+  <script>
+    // 頁面一開始載入時就先檢查登入狀態：如果目前已經登入，就直接跳到「沒有登入鍵」的網頁
+    (function () {
+      const NO_LOGIN_HOME_URL = "https://ygao32958-cmd.github.io/121801/";
+      try {
+        const key = localStorage.getItem("currentUser");
+        const users = JSON.parse(localStorage.getItem("users") || "{}");
+        if (key && users[key]) {
+          window.location.replace(NO_LOGIN_HOME_URL);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ================= 首頁主視覺與 6 個按鈕（有登入鍵） ================= -->
+  <div class="hero-container">
+    <img 
+      src="./圖片/封面.png" 
+      alt="3Q宇宙首頁" 
+      class="hero-bg"
+      onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./圖片/封面.jpg';}"
+    >
+
+    <!-- 1. 軟/硬體使用法 -->
+    <a href="javascript:void(0)" onclick="openModal('hardwareModal')" class="hotspot btn-hardware" title="軟/硬體使用法" aria-label="軟/硬體使用法"></a>
+
+    <!-- 2. 圖像分享 -->
+    <a href="javascript:void(0)" onclick="openModal('shareModal')" class="hotspot btn-share" title="圖像分享" aria-label="圖像分享"></a>
+
+    <!-- 3. 繪圖技巧 -->
+    <a href="javascript:void(0)" onclick="openModal('drawingModal')" class="hotspot btn-drawing" title="繪圖技巧" aria-label="繪圖技巧"></a>
+
+    <!-- 4. 登入（點擊開啟會員登入／註冊彈出視窗） -->
+    <a href="javascript:void(0)" onclick="openModal('loginModal')" class="hotspot btn-login" title="登入" aria-label="登入"></a>
+
+    <!-- 5. 設定 -->
+    <a href="javascript:void(0)" onclick="openModal('settingsModal')" class="hotspot btn-settings" title="設定" aria-label="設定"></a>
+
+    <!-- 6. ...其它 -->
+    <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="hotspot btn-other" title="關於我們 / FAQ / 意見回饋" aria-label="關於我們 / FAQ / 意見回饋"></a>
+  </div>
+
+  <!-- ================= 彈窗 1：軟/硬體使用法（12116.html 整合） ================= -->
+  <div id="hardwareModal" class="modal-overlay" onclick="closeModalOnBg(event, 'hardwareModal')">
+    <div class="hw-container">
+      <button class="modal-close" onclick="closeModal('hardwareModal')" title="關閉視窗">✕</button>
+      <div class="hw-stars" aria-hidden="true"></div>
+      <div class="hw-planet-deco" aria-hidden="true"></div>
+
+      <div class="hw-wrapper">
+        <div class="hw-header-art">
+          <img src="./圖片/軟硬體使用.png"
+               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='無標題86_20261207145145.png';}"
+               width="384" height="191"
+               alt="軟硬體使用標題">
+
+          <img src="./圖片/軟硬體使用法.png"
+               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='無標題84_20261207132808.png';}"
+               width="185" height="164"
+               alt="軟硬體使用星球角色">
+        </div>
+
+        <table class="hw-list-table">
+          <tbody>
+            <tr>
+              <td class="hw-num-cell">1</td>
+              <td class="hw-content-cell">
+                <a href="https://youtube.com/shorts/2eJ7wLcseIQ?si=DJ1O-q1WaYHTE1J8"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hw-row-link">
+                  手機下載愛筆思畫-點擊觀看
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="hw-num-cell">2</td>
+              <td class="hw-content-cell">
+                <a href="https://youtube.com/shorts/7X2yxnmsPt8?si=8jquBIXbPFa40Fh2"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hw-row-link">
+                  平板下載愛筆思畫-點擊觀看
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="hw-num-cell">3</td>
+              <td class="hw-content-cell">
+                <a href="https://youtube.com/shorts/zsw_oRCgeWs?si=BrTrX4wQJWhWVHqc"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hw-row-link">
+                  線上圖庫-點擊觀看
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="hw-num-cell">4</td>
+              <td class="hw-content-cell">
+                <a href="https://youtube.com/shorts/kIE7dPBAB8E?si=7kmLwdX7_WyPWo3X"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hw-row-link">
+                  我的圖庫-點擊觀看
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="hw-num-cell">5</td>
+              <td class="hw-content-cell">
+                <a href="https://youtube.com/shorts/R0M4EDzUWPg?si=9P9esnzeRW-wEYEk"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hw-row-link">
+                  新增檔案-點擊觀看
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <a href="javascript:void(0)"
+         onclick="closeModal('hardwareModal')"
+         class="hw-home-fab"
+         id="hwHomeFabLink"
+         title="回首頁"
+         aria-label="回首頁">
+        <img src="./圖片/HOME.png"
+             alt="回首頁"
+             id="hwHomeFabImg">
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗 2：繪圖技巧（1215_2.html 整合） ================= -->
+  <div id="drawingModal" class="modal-overlay" onclick="closeModalOnBg(event, 'drawingModal')">
+    <div class="draw-container">
+      <button class="modal-close" onclick="closeModal('drawingModal')" title="關閉視窗">✕</button>
+      <div class="hw-stars" aria-hidden="true"></div>
+      <div class="hw-planet-deco" aria-hidden="true"></div>
+
+      <div class="hw-wrapper">
+        <div class="draw-header-art">
+          <img src="./圖片/繪圖技巧標題.png"
+               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='無標題86_20261207144803.png';}"
+               width="384" height="191"
+               alt="繪圖技巧標題">
+          <img src="./圖片/繪圖技巧.png"
+               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='無標題84_20261207132834.png';}"
+               width="185" height="164"
+               alt="繪圖技巧星球角色">
+        </div>
+
+        <table class="draw-list-table">
+          <tbody>
+            <tr>
+              <td class="draw-num-cell">1</td>
+              <td class="draw-content-cell">
+                <a href="https://youtube.com/shorts/V-31MOrD-nQ?si=8PeBjHrW92o_E5hM" target="_blank" rel="noopener noreferrer" class="draw-row-link">
+                  <span>抓框架</span>
+                  <span class="draw-badge-watch">▶ 點擊觀看</span>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="draw-num-cell">2</td>
+              <td class="draw-content-cell">
+                <a href="https://youtube.com/shorts/O_FqUPuSxhQ?si=fcnOjhnfhb0iekgL" target="_blank" rel="noopener noreferrer" class="draw-row-link">
+                  <span>Q版骨架</span>
+                  <span class="draw-badge-watch">▶ 點擊觀看</span>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="draw-num-cell">3</td>
+              <td class="draw-content-cell">
+                <a href="https://youtube.com/shorts/rQY5myK-KIQ?si=LOxuJqjMHgy93LCz" target="_blank" rel="noopener noreferrer" class="draw-row-link">
+                  <span>油漆桶上色</span>
+                  <span class="draw-badge-watch">▶ 點擊觀看</span>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="draw-num-cell">4</td>
+              <td class="draw-content-cell">
+                <a href="https://youtube.com/shorts/9smWXGYbst8?si=LLUvT_x-R8wWQGOd" target="_blank" rel="noopener noreferrer" class="draw-row-link">
+                  <span>筆刷</span>
+                  <span class="draw-badge-watch">▶ 點擊觀看</span>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="draw-num-cell">5</td>
+              <td class="draw-content-cell">
+                <a href="https://youtube.com/shorts/2NvE3cCV8tg?si=BtWQC0_MZSj8UTea" target="_blank" rel="noopener noreferrer" class="draw-row-link">
+                  <span>阿爾法鎖定</span>
+                  <span class="draw-badge-watch">▶ 點擊觀看</span>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="draw-num-cell">6</td>
+              <td class="draw-content-cell">
+                <a href="https://youtube.com/shorts/zaXeeHfHJmk?si=FqiChtsd9yqzKSYg" target="_blank" rel="noopener noreferrer" class="draw-row-link">
+                  <span>模糊功能</span>
+                  <span class="draw-badge-watch">▶ 點擊觀看</span>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="draw-num-cell">7</td>
+              <td class="draw-content-cell">
+                <a href="https://youtube.com/shorts/oUriIWnFfhA?si=SBVwtMOkq3n2BuPV" target="_blank" rel="noopener noreferrer" class="draw-row-link">
+                  <span>新增圖層</span>
+                  <span class="draw-badge-watch">▶ 點擊觀看</span>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="draw-num-cell">8</td>
+              <td class="draw-content-cell">
+                <a href="https://youtube.com/shorts/mHTuSXhs36o?si=NHbryKERnjOyzhDF" target="_blank" rel="noopener noreferrer" class="draw-row-link">
+                  <span>套鎖移動</span>
+                  <span class="draw-badge-watch">▶ 點擊觀看</span>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td class="draw-num-cell">9</td>
+              <td class="draw-content-cell">
+                <a href="https://youtube.com/shorts/R0M4EDzUWPg?si=Eq761quR5PVQ7RTz" target="_blank" rel="noopener noreferrer" class="draw-row-link">
+                  <span>新增檔案</span>
+                  <span class="draw-badge-watch">▶ 點擊觀看</span>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <a href="javascript:void(0)"
+         onclick="closeModal('drawingModal')"
+         class="hw-home-fab"
+         id="drawHomeFabLink"
+         title="回首頁"
+         aria-label="回首頁">
+        <img src="./圖片/HOME.png"
+             alt="回首頁"
+             id="drawHomeFabImg">
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗 3：圖像分享（看看其他創作者） ================= -->
+  <div id="shareModal" class="modal-overlay" onclick="closeModalOnBg(event, 'shareModal')">
+    <div class="share-container">
+      <button class="modal-close" onclick="closeModal('shareModal')" title="關閉視窗">✕</button>
+
+      <header class="share-top-bar">
+        <div class="share-title-group">
+          <img src="./圖片/月亮.png" alt="月亮" width="52" height="52">
+          <h1 class="share-page-title">看看其他創作者</h1>
+          <img src="./圖片/地球.png" alt="地球" width="56" height="56">
+        </div>
+
+        <div class="search-wrap">
+          <span>🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="輸入 #標籤 或關鍵字搜尋..."
+            aria-label="搜尋貼文">
+          <button type="button" id="clearSearchBtn" class="clear-search-btn">清除</button>
+        </div>
+      </header>
+
+      <main class="board-grid">
+        <div id="slotLeft"></div>
+        <div id="slotRight"></div>
+
+        <aside class="create-box">
+          <h2 class="create-title">發自己的貼文</h2>
+          <button type="button" class="plus-btn" id="openPostModalBtn" aria-label="新增貼文">＋</button>
+        </aside>
+      </main>
+
+      <footer class="pager">
+        <button type="button" class="arrow-btn" id="prevBtn" aria-label="上一組">←</button>
+        <div class="dots" id="dotsContainer"></div>
+        <button type="button" class="arrow-btn" id="nextBtn" aria-label="下一組">→</button>
+      </footer>
+
+      <a href="javascript:void(0)" onclick="closeModal('shareModal')" class="back-home-btn" title="回到首頁">
+        <img src="./圖片/HOME.png" alt="回到首頁">
+      </a>
+    </div>
+  </div>
+
+  <!-- 新增貼文表單視窗 -->
+  <div class="post-modal-backdrop" id="postModal">
+    <div class="post-modal-card">
+      <h3>分享你的 Q 版作品</h3>
+      <form id="postForm">
+        <div class="field">
+          <label for="authorInput">創作者名稱</label>
+          <input type="text" id="authorInput" placeholder="例如：TKUET STAR" required>
+        </div>
+        <div class="field">
+          <label for="imageInput">選擇作品圖片</label>
+          <input type="file" id="imageInput" accept="image/*" required>
+        </div>
+        <div class="field">
+          <label for="tag1Input">標籤 1</label>
+          <input type="text" id="tag1Input" placeholder="例如：#Q版人物" required>
+        </div>
+        <div class="field">
+          <label for="tag2Input">標籤 2（選填）</label>
+          <input type="text" id="tag2Input" placeholder="例如：#練習">
+        </div>
+        <div class="field">
+          <label for="captionInput">作品短句</label>
+          <input type="text" id="captionInput" placeholder="寫一句介紹你的畫作！" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" id="cancelPostModalBtn">取消</button>
+          <button type="submit" class="btn btn-submit-post" id="submitPostBtn">發佈貼文</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗 4：3Q 宇宙補給站（團隊 / FAQ / 回饋） ================= -->
+  <div id="aboutModal" class="modal-overlay" onclick="closeModalOnBg(event, 'aboutModal')">
+    <div class="about-box">
+      <button class="modal-close" onclick="closeModal('aboutModal')" title="關閉視窗">✕</button>
+      
+      <div class="modal-header">
+        <h2>✦ 3Q 宇宙補給站 ✦</h2>
+        <p>認識製作團隊、查看介面操作常見問題，或傳送意見回饋給我們！</p>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('team', this)">製作團隊介紹</button>
+        <button class="tab-btn" onclick="switchTab('faq', this)">常見問題（FAQ）</button>
+        <button class="tab-btn" onclick="switchTab('feedback', this)">意見回饋</button>
+      </div>
+
+      <div id="panel-team" class="tab-panel active">
+        <div class="team-grid">
+          <div class="member-card">
+            <div class="planet-avatar planet-orange">高</div>
+            <h3 class="member-name">高翊嘉</h3>
+            <span class="member-tag">初學者視角 × 門檻拆解</span>
+            <div class="member-bio">
+              <p>對於電子繪圖，我也是一位初學者，面對不熟悉的繪圖軟體時，可能會不知道該從哪裡開始，所以我很能理解初學者在接觸新工具時，可能會遇到的困難。</p>
+              <p>我認為，學習一項新技能時，最困難的往往不是沒有興趣，而是不知道該如何開始。因此，我們將電子繪圖的基本操作與繪畫技巧拆解得簡單易懂，希望透過這個網站，讓沒有繪圖經驗的人也能輕鬆入門。</p>
+            </div>
+          </div>
+
+          <div class="member-card">
+            <div class="planet-avatar planet-blue">曹</div>
+            <h3 class="member-name">曹苡萱</h3>
+            <span class="member-tag">Q版自學派 × 系統化整理</span>
+            <div class="member-bio">
+              <p>國小時便愛上紙本繪圖，國中在同學的推薦下接觸手機版本的愛筆思畫，直到大學才使用平板繪圖。以 Q 版為拿手項目，期間都以自學為主，未曾經歷校外的系統性訓練。</p>
+              <p>偶爾會看網路上的教學影片，但因每個 App 搜尋教學的方式與路徑不同，資訊較為散亂，甚至有些需要付費。故而想發展一個簡便且能提供基礎教學的免費繪圖教學網站供初學者使用，也希望創建一個良好的繪圖交流園地。</p>
+            </div>
+          </div>
+
+          <div class="member-card">
+            <div class="planet-avatar planet-green">許</div>
+            <h3 class="member-name">許詠鈐</h3>
+            <span class="member-tag">設計工具經驗 × 新手引導</span>
+            <div class="member-bio">
+              <p>因為曾經在平面設計的課堂中接觸過一些繪圖工具，也發現初學者在面對新軟體時，常常會不知道該如何開始。</p>
+              <p>所以希望透過這個網站，為對電子繪畫有興趣的初學者提供清楚的指引，讓大家都能順利找到下手的方向，享受畫畫的樂趣。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-faq" class="tab-panel">
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-question">Q1：首頁畫面上的星球人和飛碟光束，哪些地方是可以點擊的？</summary>
+            <div class="faq-answer">
+              首頁共有 6 個互動入口：左側橘色星球人（軟/硬體使用法）、下方藍色地球人（圖像分享）、中間綠色土星人（繪圖技巧），以及右側飛碟光束中的「登入」、「設定」與「...其它」雲朵。將滑鼠移到圖案上方時，會出現微微發光的圓角提示框，點擊即可進入對應頁面。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Q2：如果進到子頁面或彈出視窗後想回到首頁，該怎麼操作？</summary>
+            <div class="faq-answer">
+              彈出視窗直接點擊左下角的「HOME」圖案、右上角的「✕」或視窗外的深色背景即可關閉返回首頁；其他子頁面則可透過頁面上的返回首頁按鈕或瀏覽器「上一頁」返回。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Q3：用手機或平板瀏覽時，畫面左右出現深藍色留白是正常的嗎？</summary>
+            <div class="faq-answer">
+              這是正常的！為了確保首頁插畫與按鈕點擊範圍在不同螢幕尺寸下都能精準對齊、不變形，我們將首頁鎖定為 16:9 寬螢幕比例。若使用手機直拿瀏覽，建議將手機轉為「橫向模式」，畫面會更大、更好點擊。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Q4：進入「圖像分享」需要登入帳號才能瀏覽嗎？</summary>
+            <div class="faq-answer">
+              不需要！無論是否登入帳號，都可以直接點擊首頁下方的藍色地球人進入「看看其他創作者」瀏覽作品或發佈貼文；若有需要管理個人設定，則可點擊右側飛碟光束上方的「登入」雲朵。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Q5：如果發現按鈕點了沒反應、圖片跑不出來，或版面跑掉怎麼辦？</summary>
+            <div class="faq-answer">
+              請先嘗試重新整理網頁（電腦版可按 F5 或 Ctrl + R），並確認網路連線正常。如果問題仍然存在，歡迎切換到旁邊的「意見回饋」分頁，或直接寄信至我們的聯絡信箱告訴我們！
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div id="panel-feedback" class="tab-panel">
+        <div class="feedback-form">
+          <form id="feedbackFormElement" onsubmit="submitFeedback(event)">
+            <div class="form-group">
+              <label for="fb-name">你的暱稱（選填）</label>
+              <input type="text" id="fb-name" class="form-control" placeholder="例如：宇宙小畫家">
+            </div>
+
+            <div class="form-group">
+              <label for="fb-type">回饋類型</label>
+              <select id="fb-type" class="form-control">
+                <option value="介面操作建議">網站介面 / 操作體驗建議</option>
+                <option value="錯誤回報">按鈕無反應 / 畫面異常回報</option>
+                <option value="想學的主題">許願想看的 Q 版繪圖教學主題</option>
+                <option value="鼓勵團隊">給製作團隊的鼓勵留言</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fb-content">想說的話（必填）</label>
+              <textarea id="fb-content" class="form-control" required placeholder="請描述你在操作介面時遇到的問題，或寫下對網站的建議吧！"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">發送意見給 3Q 宇宙團隊 🚀</button>
+          </form>
+
+          <div id="feedbackSuccess" class="feedback-success">
+            <h3>🛸 收到你的宇宙訊號了！</h3>
+            <p>感謝你的寶貴意見，3Q 宇宙製作團隊會認真閱讀並持續優化網站介面！</p>
+            <button type="button" class="tab-btn active" onclick="resetFeedback()">再寫一則回饋</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-footer">
+        <span>📩 聯絡製作團隊：</span>
+        <a href="mailto:tibu7183@gmail.com" class="contact-email">tibu7183@gmail.com</a>
+        <button type="button" class="btn-copy-email" onclick="copyEmail(this)">複製信箱</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗 5：網頁設定（設定.html 整合） ================= -->
+  <div id="settingsModal" class="modal-overlay" onclick="closeModalOnBg(event, 'settingsModal')">
+    <div class="set-container">
+      <button class="modal-close" onclick="closeModal('settingsModal')" title="關閉視窗">✕</button>
+      <div class="hw-stars" aria-hidden="true"></div>
+      <div class="hw-planet-deco" aria-hidden="true"></div>
+
+      <div class="set-wrapper">
+        <section class="set-banner">
+          <h1>3Q 宇宙｜網頁設定</h1>
+          <p>調整畫面主題、背景音樂與字體大小，設定會自動記住。</p>
+        </section>
+
+        <section class="setting-card">
+          <div class="setting-title">外觀主題模式</div>
+          <div class="setting-desc">切換深色星球夜空或淺色明亮介面</div>
+          <div class="btn-row">
+            <button type="button" class="opt-btn" id="themeDark">🌙 深色模式</button>
+            <button type="button" class="opt-btn" id="themeLight">☀️ 淺色模式</button>
+          </div>
+        </section>
+
+        <section class="setting-card">
+          <div class="setting-title">背景音樂</div>
+          <div class="setting-desc" id="bgmHint">可將自己的音檔命名為 bgm.mp3 放在同資料夾，或直接播放內建輕柔旋律</div>
+          <div class="btn-row">
+            <button type="button" class="opt-btn" id="btnPlay">▶️ 播放音樂</button>
+            <button type="button" class="opt-btn" id="btnMute">🔇 靜音</button>
+          </div>
+          <div class="volume-box">
+            <span>音量</span>
+            <input type="range" id="volumeRange" min="0" max="100" value="40">
+            <span id="volumeText">40%</span>
+          </div>
+        </section>
+
+        <section class="setting-card">
+          <div class="setting-title">文字大小</div>
+          <div class="setting-desc">調整頁面文字顯示比例</div>
+          <div class="btn-row">
+            <button type="button" class="opt-btn" id="fontNormal">A 標準文字</button>
+            <button type="button" class="opt-btn" id="fontLarge">A+ 放大文字</button>
+          </div>
+        </section>
+
+        <div class="actions-bar">
+          <button type="button" class="reset-btn" id="btnReset">↻ 恢復預設設定</button>
+        </div>
+      </div>
+
+      <a href="javascript:void(0)"
+         onclick="closeModal('settingsModal')"
+         class="hw-home-fab"
+         id="setHomeFabLink"
+         title="回首頁"
+         aria-label="回首頁">
+        <img src="./圖片/HOME.png"
+             alt="回首頁"
+             id="setHomeFabImg">
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗 6：會員登入／註冊（Untitled-2.html 整合） ================= -->
+  <div id="loginModal" class="modal-overlay" onclick="closeModalOnBg(event, 'loginModal')">
+    <div class="login-container">
+      <button class="modal-close" onclick="closeModal('loginModal')" title="關閉視窗">✕</button>
+
+      <header class="login-header">
+        <h2>我的學習平台</h2>
+        <button id="loginHeaderLogoutBtn" class="login-btn login-logout hidden" onclick="memberLogout()">登出</button>
+      </header>
+
+      <div class="login-inner">
+        <!-- 登入及註冊區域 -->
+        <section id="loginAuthSection" class="login-panel">
+          <!-- 會員登入 -->
+          <div id="loginFormArea">
+            <h2>會員登入</h2>
+            <input id="loginUser" type="text" placeholder="請輸入帳號">
+            <input id="loginPass" type="password" placeholder="請輸入密碼">
+            <button class="login-btn" onclick="memberLogin()">登入</button>
+            <p style="margin-top: 12px;">
+              還沒有帳號嗎？
+              <button class="login-switch" onclick="showMemberRegister()">立即註冊</button>
+            </p>
+          </div>
+
+          <!-- 會員註冊 -->
+          <div id="registerFormArea" class="hidden">
+            <h2>會員註冊</h2>
+            <input id="regUser" type="text" placeholder="設定帳號">
+            <input id="regPass" type="password" placeholder="設定密碼（至少4個字元）">
+            <button class="login-btn" onclick="memberRegister()">建立帳號</button>
+            <p style="margin-top: 12px;">
+              已經有帳號？
+              <button class="login-switch" onclick="showMemberLogin()">返回登入</button>
+            </p>
+          </div>
+
+          <p id="loginMessage"></p>
+        </section>
+
+        <!-- 登入成功後的畫面 -->
+        <section id="loginWelcomeSection" class="login-panel hidden">
+          <h2>歡迎回來，<span id="welcomeName"></span>！</h2>
+          <p style="margin-top: 10px;">你已經成功登入會員。</p>
+          <p id="loginSuccessMessage">歡迎使用線上學習平台！</p>
+          <button onclick="memberLogout()" class="login-btn login-logout">登出帳號</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="set-toast" id="toast"></div>
+
+  <!-- ================= JavaScript 控制邏輯 ================= -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    /* 0. 沒有登入鍵的網頁連結 */
+    const NO_LOGIN_HOME_URL = "https://ygao32958-cmd.github.io/121801/";
+
+    /* 1. 彈窗開關控制 */
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function closeModalOnBg(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    /* 軟硬體使用法、繪圖技巧與設定視窗 HOME.png 備援處理 */
+    function attachHomeImgFallback(imgId, linkId) {
+      const imgEl = document.getElementById(imgId);
+      if (!imgEl) return;
+      const candidateSrcs = [
+        "./圖片/HOME.png",
+        "HOME.png",
+        "../HOME.png",
+        "./圖片/HOME.jpg",
+        "HOME.jpg"
+      ];
+      let srcIndex = 0;
+      imgEl.addEventListener("error", function () {
+        srcIndex++;
+        if (srcIndex < candidateSrcs.length) {
+          imgEl.src = candidateSrcs[srcIndex];
+        } else {
+          imgEl.style.display = "none";
+          const link = document.getElementById(linkId);
+          link.textContent = "HOME";
+          link.style.color = "#D8F285";
+          link.style.fontWeight = "900";
+          link.style.fontSize = "22px";
+        }
+      });
+    }
+    attachHomeImgFallback("hwHomeFabImg", "hwHomeFabLink");
+    attachHomeImgFallback("drawHomeFabImg", "drawHomeFabLink");
+    attachHomeImgFallback("setHomeFabImg", "setHomeFabLink");
+
+    /* 2. 補給站分頁與意見回饋控制 */
+    function switchTab(panelName, clickedBtn) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      clickedBtn.classList.add('active');
+      document.getElementById('panel-' + panelName).classList.add('active');
+    }
+
+    function submitFeedback(event) {
+      event.preventDefault();
+      document.getElementById('feedbackFormElement').style.display = 'none';
+      document.getElementById('feedbackSuccess').style.display = 'block';
+    }
+
+    function resetFeedback() {
+      document.getElementById('feedbackFormElement').reset();
+      document.getElementById('feedbackFormElement').style.display = 'block';
+      document.getElementById('feedbackSuccess').style.display = 'none';
+    }
+
+    function copyEmail(btn) {
+      navigator.clipboard.writeText('tibu7183@gmail.com').then(() => {
+        const originalText = btn.textContent;
+        btn.textContent = '已複製 ✓';
+        setTimeout(() => { btn.textContent = originalText; }, 2000);
+      });
+    }
+
+    /* 3. 圖像分享（看看其他創作者）Supabase 雲端功能 */
+    (function () {
+      const SUPABASE_URL = "https://hzzxcinqonysgikzhopn.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_gCwBC21XGcPCn_5tItZOUg_FtT8ryWA";
+      const STORAGE_BUCKET = "artworks";
+
+      const sb = (window.supabase && SUPABASE_URL.startsWith("https://"))
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
+
+      function fixLocalImgPath(url) {
+        if (!url) return "./圖片/地球.png";
+        if (url.includes("2172560149")) return "./圖片/地球.png";
+        if (url.includes("467568161")) return "./圖片/月亮.png";
+        if (url.startsWith("http") || url.startsWith("data:") || url.startsWith("./圖片/")) {
+          return url;
+        }
+        return "./圖片/" + url.replace(/^\.\//, "");
+      }
+
+      const defaultPosts = [
+        {
+          author: "TKUET GIRL",
+          avatar: "./圖片/地球.png",
+          artwork_url: "./圖片/無標題84_20261207132753.png",
+          tags: ["#我們這一家", "#同人"],
+          caption: "聖誕節的聖誕樹\"枝\"蛋糕！"
+        },
+        {
+          author: "TKUET BOY",
+          avatar: "./圖片/月亮.png",
+          artwork_url: "./圖片/無標題84_20261207132753.png",
+          tags: ["#人物", "#光遇"],
+          caption: "花苞般的她 種在我心裡了"
+        }
+      ];
+
+      let posts = defaultPosts.slice();
+      let pageIndex = 0;
+      let searchQuery = "";
+
+      async function loadCloudPosts() {
+        if (!sb) {
+          render();
+          return;
+        }
+        const { data, error } = await sb
+          .from("posts")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          posts = data;
+        }
+        render();
+      }
+
+      function getFilteredPosts() {
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return posts;
+        const normalized = q.startsWith("#") ? q.slice(1) : q;
+
+        return posts.filter(function (post) {
+          const tagText = (post.tags || []).join(" ").toLowerCase();
+          const combined = (post.author + " " + tagText + " " + post.caption).toLowerCase();
+          return combined.includes(q) || combined.includes(normalized);
+        });
+      }
+
+      function buildCardHTML(post) {
+        if (!post) return "";
+        const tagsHTML = (post.tags || []).map(function (t) {
+          return '<span class="tag" data-tag="' + t + '">' + t + '</span>';
+        }).join("");
+
+        const avatarSrc = fixLocalImgPath(post.avatar);
+        const artworkSrc = fixLocalImgPath(post.artwork_url);
+
+        return (
+          '<article>' +
+            '<div class="author-row">' +
+              '<img src="' + avatarSrc + '" alt="' + post.author + '" class="avatar">' +
+              '<span>' + post.author + '</span>' +
+            '</div>' +
+            '<div class="card-outer">' +
+              '<img src="./圖片/月亮.png" alt="" class="alien-badge">' +
+              '<div class="card-inner">' +
+                '<img src="' + artworkSrc + '" alt="' + post.caption + '" class="artwork">' +
+                '<div>' +
+                  '<div class="tags">' + tagsHTML + '</div>' +
+                  '<p class="caption">' + post.caption + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function render() {
+        const filtered = getFilteredPosts();
+        const slotLeft = document.getElementById("slotLeft");
+        const slotRight = document.getElementById("slotRight");
+        const dotsEl = document.getElementById("dotsContainer");
+
+        if (filtered.length === 0) {
+          slotLeft.innerHTML = '<div class="empty-tip">找不到符合「' + searchQuery + '」的貼文，試試其他關鍵字或按「清除」。</div>';
+          slotRight.innerHTML = "";
+          dotsEl.innerHTML = "";
+          return;
+        }
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / 2));
+        if (pageIndex >= totalPages) pageIndex = totalPages - 1;
+        if (pageIndex < 0) pageIndex = 0;
+
+        const start = pageIndex * 2;
+        slotLeft.innerHTML = buildCardHTML(filtered[start]);
+        slotRight.innerHTML = buildCardHTML(filtered[start + 1]);
+
+        document.querySelectorAll(".tag").forEach(function (tagEl) {
+          tagEl.addEventListener("click", function () {
+            const picked = tagEl.getAttribute("data-tag") || "";
+            document.getElementById("searchInput").value = picked;
+            searchQuery = picked;
+            pageIndex = 0;
+            render();
+          });
+        });
+
+        dotsEl.innerHTML = "";
+        for (let i = 0; i < totalPages; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dot" + (i === pageIndex ? " active" : "");
+          btn.addEventListener("click", function () {
+            pageIndex = i;
+            render();
+          });
+          dotsEl.appendChild(btn);
+        }
+      }
+
+      document.getElementById("searchInput").addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        pageIndex = 0;
+        render();
+      });
+
+      document.getElementById("clearSearchBtn").addEventListener("click", function () {
+        document.getElementById("searchInput").value = "";
+        searchQuery = "";
+        pageIndex = 0;
+        render();
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", function () {
+        const totalPages = Math.max(1, Math.ceil(getFilteredPosts().length / 2));
+        pageIndex = (pageIndex - 1 + totalPages) % totalPages;
+        render();
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", function () {
+        const totalPages = Math.max(1, Math.ceil(getFilteredPosts().length / 2));
+        pageIndex = (pageIndex + 1) % totalPages;
+        render();
+      });
+
+      document.getElementById("openPostModalBtn").addEventListener("click", function () {
+        document.getElementById("postModal").classList.add("open");
+      });
+
+      document.getElementById("cancelPostModalBtn").addEventListener("click", function () {
+        document.getElementById("postModal").classList.remove("open");
+      });
+
+      document.getElementById("postForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const file = document.getElementById("imageInput").files[0];
+        if (!file) return;
+
+        const submitBtn = document.getElementById("submitPostBtn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "上傳中...";
+
+        try {
+          const t1 = document.getElementById("tag1Input").value.trim();
+          const t2 = document.getElementById("tag2Input").value.trim();
+          const tags = [t1.startsWith("#") ? t1 : "#" + t1];
+          if (t2) tags.push(t2.startsWith("#") ? t2 : "#" + t2);
+
+          const author = document.getElementById("authorInput").value.trim();
+          const caption = document.getElementById("captionInput").value.trim();
+          const avatar = "./圖片/地球.png";
+
+          let artworkUrl = "";
+
+          if (sb) {
+            const ext = (file.name.split(".").pop() || "png").toLowerCase();
+            const filePath = Date.now() + "_" + Math.random().toString(36).slice(2, 8) + "." + ext;
+
+            const { error: uploadErr } = await sb.storage
+              .from(STORAGE_BUCKET)
+              .upload(filePath, file);
+
+            if (uploadErr) throw uploadErr;
+
+            const { data: publicData } = sb.storage
+              .from(STORAGE_BUCKET)
+              .getPublicUrl(filePath);
+
+            artworkUrl = publicData.publicUrl;
+
+            const { error: insertErr } = await sb
+              .from("posts")
+              .insert([{
+                author: author,
+                avatar: avatar,
+                artwork_url: artworkUrl,
+                tags: tags,
+                caption: caption
+              }]);
+
+            if (insertErr) throw insertErr;
+
+            await loadCloudPosts();
+          } else {
+            artworkUrl = await new Promise(function (resolve) {
+              const reader = new FileReader();
+              reader.onload = function (ev) { resolve(ev.target.result); };
+              reader.readAsDataURL(file);
+            });
+            posts.unshift({
+              author: author,
+              avatar: avatar,
+              artwork_url: artworkUrl,
+              tags: tags,
+              caption: caption
+            });
+            render();
+          }
+
+          document.getElementById("searchInput").value = "";
+          searchQuery = "";
+          pageIndex = 0;
+          render();
+          document.getElementById("postForm").reset();
+          document.getElementById("postModal").classList.remove("open");
+        } catch (err) {
+          alert("發佈失敗，請檢查 Supabase 設定與權限：" + (err.message || err));
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "發佈貼文";
+        }
+      });
+
+      loadCloudPosts();
+    })();
+
+    /* 4. 網頁設定（設定.html 整合邏輯） */
+    (function () {
+      const BGM_FILE = "";
+      const STORAGE_KEY = "3q_planet_settings_v1";
+
+      const defaults = {
+        theme: "dark",
+        fontSize: "normal",
+        playing: false,
+        muted: false,
+        volume: 40
+      };
+
+      let state = Object.assign({}, defaults);
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        state = Object.assign({}, defaults, saved);
+      } catch (e) {}
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2000);
+      }
+
+      let audioEl = null;
+      let audioCtx = null;
+      let masterGain = null;
+      let loopTimer = null;
+
+      if (BGM_FILE) {
+        audioEl = new Audio(BGM_FILE);
+        audioEl.loop = true;
+      }
+
+      function ensureCtx() {
+        if (audioCtx) return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.connect(audioCtx.destination);
+      }
+
+      function applyVol() {
+        const v = state.muted ? 0 : state.volume / 100;
+        if (audioEl) {
+          audioEl.volume = v;
+          audioEl.muted = state.muted;
+        }
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(v * 0.14, audioCtx.currentTime, 0.08);
+        }
+        document.getElementById("volumeRange").value = state.volume;
+        document.getElementById("volumeText").textContent = state.volume + "%";
+        const muteBtn = document.getElementById("btnMute");
+        muteBtn.textContent = state.muted ? "🔊 解除靜音" : "🔇 靜音";
+        muteBtn.classList.toggle("active", state.muted);
+      }
+
+      function playTone(freq, dur) {
+        if (!audioCtx || !masterGain || state.muted) return;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        g.gain.linearRampToValueAtTime(0.45, audioCtx.currentTime + 0.35);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur + 0.05);
+      }
+
+      function startLoop() {
+        ensureCtx();
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        stopLoop();
+        const chords = [
+          [261.63, 329.63, 392.00],
+          [220.00, 261.63, 329.63],
+          [174.61, 220.00, 261.63],
+          [196.00, 246.94, 293.66]
+        ];
+        let idx = 0;
+        const tick = function () {
+          chords[idx % chords.length].forEach(function (f) { playTone(f, 2.2); });
+          idx += 1;
+        };
+        tick();
+        loopTimer = setInterval(tick, 2200);
+      }
+
+      function stopLoop() {
+        if (loopTimer) {
+          clearInterval(loopTimer);
+          loopTimer = null;
+        }
+      }
+
+      async function syncAudio() {
+        const playBtn = document.getElementById("btnPlay");
+        const hintEl = document.getElementById("bgmHint");
+        applyVol();
+        if (state.playing) {
+          playBtn.textContent = "⏸️ 暫停音樂";
+          playBtn.classList.add("active");
+          if (audioEl) {
+            hintEl.textContent = "播放中：" + BGM_FILE;
+            try { await audioEl.play(); } catch (e) {}
+          } else {
+            hintEl.textContent = "播放中：內建輕柔宇宙旋律";
+            startLoop();
+          }
+        } else {
+          playBtn.textContent = "▶️ 播放音樂";
+          playBtn.classList.remove("active");
+          hintEl.textContent = audioEl
+            ? "已暫停（音檔：" + BGM_FILE + "）"
+            : "已暫停（可放 bgm.mp3 或播放內建旋律）";
+          if (audioEl) audioEl.pause();
+          stopLoop();
+        }
+      }
+
+      function renderSettings() {
+        document.body.classList.toggle("light-mode", state.theme === "light");
+        document.body.classList.toggle("large-text", state.fontSize === "large");
+
+        document.getElementById("themeDark").classList.toggle("active", state.theme === "dark");
+        document.getElementById("themeLight").classList.toggle("active", state.theme === "light");
+        document.getElementById("fontNormal").classList.toggle("active", state.fontSize === "normal");
+        document.getElementById("fontLarge").classList.toggle("active", state.fontSize === "large");
+
+        syncAudio();
+      }
+
+      document.getElementById("themeDark").addEventListener("click", function () {
+        state.theme = "dark";
+        persist();
+        renderSettings();
+      });
+
+      document.getElementById("themeLight").addEventListener("click", function () {
+        state.theme = "light";
+        persist();
+        renderSettings();
+      });
+
+      document.getElementById("fontNormal").addEventListener("click", function () {
+        state.fontSize = "normal";
+        persist();
+        renderSettings();
+      });
+
+      document.getElementById("fontLarge").addEventListener("click", function () {
+        state.fontSize = "large";
+        persist();
+        renderSettings();
+      });
+
+      document.getElementById("btnPlay").addEventListener("click", function () {
+        state.playing = !state.playing;
+        persist();
+        syncAudio();
+      });
+
+      document.getElementById("btnMute").addEventListener("click", function () {
+        state.muted = !state.muted;
+        persist();
+        applyVol();
+      });
+
+      document.getElementById("volumeRange").addEventListener("input", function (e) {
+        state.volume = Number(e.target.value);
+        if (state.volume > 0 && state.muted) state.muted = false;
+        persist();
+        applyVol();
+      });
+
+      document.getElementById("btnReset").addEventListener("click", function () {
+        state = Object.assign({}, defaults);
+        persist();
+        renderSettings();
+        showToast("已恢復預設設定");
+      });
+
+      renderSettings();
+    })();
+
+    /* 5. 會員登入／註冊（Untitled-2.html 整合邏輯） */
+    function getMemberUsers() {
+      return JSON.parse(localStorage.getItem("users") || "{}");
+    }
+
+    function showMemberLogin() {
+      document.getElementById("loginFormArea").classList.remove("hidden");
+      document.getElementById("registerFormArea").classList.add("hidden");
+      clearMemberMessage();
+    }
+
+    function showMemberRegister() {
+      document.getElementById("loginFormArea").classList.add("hidden");
+      document.getElementById("registerFormArea").classList.remove("hidden");
+      clearMemberMessage();
+    }
+
+    function clearMemberMessage() {
+      document.getElementById("loginMessage").textContent = "";
+    }
+
+    function showMemberMessage(msg) {
+      document.getElementById("loginMessage").textContent = msg;
+    }
+
+    function memberRegister() {
+      const username = document.getElementById("regUser").value.trim();
+      const password = document.getElementById("regPass").value;
+      const users = getMemberUsers();
+
+      if (!username || !password) {
+        showMemberMessage("請輸入帳號及密碼！");
+        return;
+      }
+
+      if (username.length > 30 || password.length < 4) {
+        showMemberMessage("帳號最多30字，密碼至少4字！");
+        return;
+      }
+
+      const key = username.toLowerCase();
+      if (users[key]) {
+        showMemberMessage("這個帳號已經註冊過了！");
+        return;
+      }
+
+      users[key] = { username: username, password: password };
+      localStorage.setItem("users", JSON.stringify(users));
+
+      document.getElementById("regUser").value = "";
+      document.getElementById("regPass").value = "";
+
+      showMemberLogin();
+      showMemberMessage("註冊成功！請登入。");
+    }
+
+    function memberLogin() {
+      const username = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value;
+      const users = getMemberUsers();
+      const key = username.toLowerCase();
+
+      if (!users[key] || users[key].password !== password) {
+        showMemberMessage("帳號或密碼錯誤！");
+        return;
+      }
+
+      localStorage.setItem("currentUser", key);
+      enterMemberArea();
+    }
+
+    function enterMemberArea() {
+      const key = localStorage.getItem("currentUser");
+      const users = getMemberUsers();
+
+      if (!key || !users[key]) {
+        memberLogout();
+        return;
+      }
+
+      // 只要是已登入狀態，就直接跳轉到「沒有登入鍵」的網頁
+      window.location.replace(NO_LOGIN_HOME_URL);
+    }
+
+    function memberLogout() {
+      localStorage.removeItem("currentUser");
+      document.getElementById("loginWelcomeSection").classList.add("hidden");
+      document.getElementById("loginAuthSection").classList.remove("hidden");
+      document.getElementById("loginHeaderLogoutBtn").classList.add("hidden");
+      showMemberLogin();
+    }
+
+    window.addEventListener("load", function () {
+      const key = localStorage.getItem("currentUser");
+      const users = getMemberUsers();
+      if (key && users[key]) {
+        enterMemberArea();
+      } else {
+        memberLogout();
+      }
+    });
+  </script>
+
+</body>
+</html>
