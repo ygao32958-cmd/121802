@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>看看其他創作者｜3Q宇宙</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #2D27AF;
+      color: #ffffff;
+      font-family: Gotham, "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 48px 110px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .home-link:hover {
+      transform: scale(1.08);
+    }
+
+    .page-title {
+      color: #ED36B9;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      color: #111827;
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .search-input {
+      border: none;
+      outline: none;
+      font-size: 0.98rem;
+      width: 240px;
+      background: transparent;
+      color: #111827;
+      font-family: inherit;
+    }
+
+    .clear-search-btn {
+      border: none;
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .clear-search-btn:hover {
+      background-color: #cbd5e1;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 220px;
+      gap: 32px;
+      align-items: center;
+      max-width: 1240px;
+      width: 100%;
+      margin: 20px auto;
+    }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: #ED36B9;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: #cbd5e1;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+    }
+
+    .card-outer {
+      position: relative;
+      background-color: #232c7d;
+      border-radius: 46px;
+      padding: 22px;
+    }
+
+    .alien-badge {
+      position: absolute;
+      top: -28px;
+      right: 12px;
+      width: 64px;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      background-color: #e9fbf5;
+      color: #111827;
+      border-radius: 36px;
+      padding: 20px 18px 24px;
+      text-align: center;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .artwork {
+      width: 100%;
+      max-width: 220px;
+      height: 200px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 8px;
+    }
+
+    .tag {
+      background-color: #cbd5e1;
+      color: #1e293b;
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tag:hover {
+      background-color: #f9a8d4;
+    }
+
+    .caption {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .empty-tip {
+      grid-column: span 2;
+      text-align: center;
+      background-color: rgba(35, 44, 125, 0.75);
+      border-radius: 32px;
+      padding: 48px 24px;
+      font-size: 1.1rem;
+      color: #fff2b2;
+    }
+
+    .create-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .create-title {
+      color: #ED36B9;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .plus-btn {
+      width: 165px;
+      height: 165px;
+      border: none;
+      border-radius: 38px;
+      background-color: #dfd8cc;
+      color: #525252;
+      font-size: 5.5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .plus-btn:hover {
+      transform: scale(1.05);
+      background-color: #ece6dc;
+    }
+
+    .pager {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      margin-top: 10px;
+    }
+
+    .arrow-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 16px;
+    }
+
+    .dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: none;
+      background-color: #64748b;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background-color: #e2e8f0;
+    }
+
+    /* 左下角最下面固定 HOME 圖片回首頁按鍵 */
+    .back-home-btn {
+      position: fixed;
+      left: 24px;
+      bottom: 18px;
+      z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .back-home-btn img {
+      width: 92px;
+      height: auto;
+      display: block;
+      mix-blend-mode: screen;
+    }
+
+    .back-home-btn:hover {
+      transform: translateY(-4px) scale(1.06);
+      filter: drop-shadow(0 6px 14px rgba(237, 54, 185, 0.55));
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 12, 45, 0.75);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #e9fbf5;
+      color: #111827;
+      border-radius: 28px;
+      padding: 26px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-card h3 {
+      color: #2D27AF;
+      margin-bottom: 16px;
+      font-size: 1.35rem;
+    }
+
+    .field {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .field input {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: #cbd5e1;
+      color: #1e293b;
+    }
+
+    .btn-submit {
+      background: #ED36B9;
+      color: #ffffff;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 960px) {
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .empty-tip {
+        grid-column: span 1;
+      }
+
+      .back-home-btn {
+        left: 14px;
+        bottom: 14px;
+      }
+
+      .back-home-btn img {
+        width: 74px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="title-group">
+      <a href="index.html" target="_top" class="home-link" title="回到 3Q 宇宙首頁">
+        <img src="./圖片/月亮.png" alt="月亮" width="56" height="56">
+      </a>
+      <h1 class="page-title">看看其他創作者</h1>
+      <img src="./圖片/地球.png" alt="地球" width="60" height="60">
+    </div>
+
+    <div class="search-wrap">
+      <span>🔍</span>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="輸入 #標籤 或關鍵字搜尋..."
+        aria-label="搜尋貼文">
+      <button type="button" id="clearSearchBtn" class="clear-search-btn">清除</button>
+    </div>
+  </header>
+
+  <main class="board-grid">
+    <div id="slotLeft"></div>
+    <div id="slotRight"></div>
+
+    <aside class="create-box">
+      <h2 class="create-title">發自己的貼文</h2>
+      <button type="button" class="plus-btn" id="openModalBtn" aria-label="新增貼文">＋</button>
+    </aside>
+  </main>
+
+  <footer class="pager">
+    <button type="button" class="arrow-btn" id="prevBtn" aria-label="上一組">←</button>
+    <div class="dots" id="dotsContainer"></div>
+    <button type="button" class="arrow-btn" id="nextBtn" aria-label="下一組">→</button>
+  </footer>
+
+  <!-- 左下角最下面固定 HOME 圖片回首頁按鍵 -->
+  <a href="index.html" target="_top" class="back-home-btn" id="backHomeBtn" title="回到首頁">
+    <img src="./圖片/HOME.png" alt="回到首頁">
+  </a>
+
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal-card">
+      <h3>分享你的 Q 版作品</h3>
+      <form id="postForm">
+        <div class="field">
+          <label for="authorInput">創作者名稱</label>
+          <input type="text" id="authorInput" placeholder="例如：TKUET STAR" required>
+        </div>
+        <div class="field">
+          <label for="imageInput">選擇作品圖片</label>
+          <input type="file" id="imageInput" accept="image/*" required>
+        </div>
+        <div class="field">
+          <label for="tag1Input">標籤 1</label>
+          <input type="text" id="tag1Input" placeholder="例如：#Q版人物" required>
+        </div>
+        <div class="field">
+          <label for="tag2Input">標籤 2（選填）</label>
+          <input type="text" id="tag2Input" placeholder="例如：#練習">
+        </div>
+        <div class="field">
+          <label for="captionInput">作品短句</label>
+          <input type="text" id="captionInput" placeholder="寫一句介紹你的畫作！" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" id="cancelModalBtn">取消</button>
+          <button type="submit" class="btn btn-submit" id="submitPostBtn">發佈貼文</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://hzzxcinqonysgikzhopn.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_gCwBC21XGcPCn_5tItZOUg_FtT8ryWA";
+      const STORAGE_BUCKET = "artworks";
+
+      const isConfigured =
+        SUPABASE_URL.startsWith("https://") &&
+        SUPABASE_ANON_KEY.trim().length > 10;
+
+      const sb = isConfigured
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
+
+      // 自動將舊資料裡的英文檔名或未加資料夾前綴的路徑對應到 ./圖片/地球.png 與 ./圖片/月亮.png
+      function fixLocalImgPath(url) {
+        if (!url) return "./圖片/地球.png";
+        if (url.includes("2172560149")) return "./圖片/地球.png";
+        if (url.includes("467568161")) return "./圖片/月亮.png";
+        if (url.startsWith("http") || url.startsWith("data:") || url.startsWith("./圖片/")) {
+          return url;
+        }
+        return "./圖片/" + url.replace(/^\.\//, "");
+      }
+
+      const defaultPosts = [
+        {
+          author: "TKUET GIRL",
+          avatar: "./圖片/地球.png",
+          artwork_url: "./圖片/無標題84_20261207132753.png",
+          tags: ["#我們這一家", "#同人"],
+          caption: "聖誕節的聖誕樹\"枝\"蛋糕！"
+        },
+        {
+          author: "TKUET BOY",
+          avatar: "./圖片/月亮.png",
+          artwork_url: "./圖片/無標題84_20261207132753.png",
+          tags: ["#人物", "#光遇"],
+          caption: "花苞般的她 種在我心裡了"
+        }
+      ];
+
+      let posts = defaultPosts.slice();
+      let pageIndex = 0;
+      let searchQuery = "";
+
+      async function loadCloudPosts() {
+        if (!sb) {
+          render();
+          return;
+        }
+        const { data, error } = await sb
+          .from("posts")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          posts = data;
+        }
+        render();
+      }
+
+      function getFilteredPosts() {
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return posts;
+
+        const normalized = q.startsWith("#") ? q.slice(1) : q;
+
+        return posts.filter(function (post) {
+          const tagText = (post.tags || []).join(" ").toLowerCase();
+          const combined = (post.author + " " + tagText + " " + post.caption).toLowerCase();
+          return combined.includes(q) || combined.includes(normalized);
+        });
+      }
+
+      function buildCardHTML(post) {
+        if (!post) return "";
+        const tagsHTML = (post.tags || []).map(function (t) {
+          return '<span class="tag" data-tag="' + t + '">' + t + '</span>';
+        }).join("");
+
+        const avatarSrc = fixLocalImgPath(post.avatar);
+        const artworkSrc = fixLocalImgPath(post.artwork_url);
+
+        return (
+          '<article>' +
+            '<div class="author-row">' +
+              '<img src="' + avatarSrc + '" alt="' + post.author + '" class="avatar">' +
+              '<span>' + post.author + '</span>' +
+            '</div>' +
+            '<div class="card-outer">' +
+              '<img src="./圖片/月亮.png" alt="" class="alien-badge">' +
+              '<div class="card-inner">' +
+                '<img src="' + artworkSrc + '" alt="' + post.caption + '" class="artwork">' +
+                '<div>' +
+                  '<div class="tags">' + tagsHTML + '</div>' +
+                  '<p class="caption">' + post.caption + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function render() {
+        const filtered = getFilteredPosts();
+        const slotLeft = document.getElementById("slotLeft");
+        const slotRight = document.getElementById("slotRight");
+        const dotsEl = document.getElementById("dotsContainer");
+
+        if (filtered.length === 0) {
+          slotLeft.innerHTML = '<div class="empty-tip">找不到符合「' + searchQuery + '」的貼文，試試其他關鍵字或按「清除」。</div>';
+          slotRight.innerHTML = "";
+          dotsEl.innerHTML = "";
+          return;
+        }
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / 2));
+        if (pageIndex >= totalPages) pageIndex = totalPages - 1;
+        if (pageIndex < 0) pageIndex = 0;
+
+        const start = pageIndex * 2;
+        slotLeft.innerHTML = buildCardHTML(filtered[start]);
+        slotRight.innerHTML = buildCardHTML(filtered[start + 1]);
+
+        document.querySelectorAll(".tag").forEach(function (tagEl) {
+          tagEl.addEventListener("click", function () {
+            const picked = tagEl.getAttribute("data-tag") || "";
+            document.getElementById("searchInput").value = picked;
+            searchQuery = picked;
+            pageIndex = 0;
+            render();
+          });
+        });
+
+        dotsEl.innerHTML = "";
+        for (let i = 0; i < totalPages; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dot" + (i === pageIndex ? " active" : "");
+          btn.addEventListener("click", function () {
+            pageIndex = i;
+            render();
+          });
+          dotsEl.appendChild(btn);
+        }
+      }
+
+      document.getElementById("searchInput").addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        pageIndex = 0;
+        render();
+      });
+
+      document.getElementById("clearSearchBtn").addEventListener("click", function () {
+        document.getElementById("searchInput").value = "";
+        searchQuery = "";
+        pageIndex = 0;
+        render();
+      });
+
+      document.getElementById("prevBtn").addEventListener("click", function () {
+        const totalPages = Math.max(1, Math.ceil(getFilteredPosts().length / 2));
+        pageIndex = (pageIndex - 1 + totalPages) % totalPages;
+        render();
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", function () {
+        const totalPages = Math.max(1, Math.ceil(getFilteredPosts().length / 2));
+        pageIndex = (pageIndex + 1) % totalPages;
+        render();
+      });
+
+      document.getElementById("openModalBtn").addEventListener("click", function () {
+        document.getElementById("postModal").classList.add("open");
+      });
+
+      document.getElementById("cancelModalBtn").addEventListener("click", function () {
+        document.getElementById("postModal").classList.remove("open");
+      });
+
+      document.getElementById("postForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const file = document.getElementById("imageInput").files[0];
+        if (!file) return;
+
+        const submitBtn = document.getElementById("submitPostBtn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "上傳中...";
+
+        try {
+          const t1 = document.getElementById("tag1Input").value.trim();
+          const t2 = document.getElementById("tag2Input").value.trim();
+          const tags = [t1.startsWith("#") ? t1 : "#" + t1];
+          if (t2) tags.push(t2.startsWith("#") ? t2 : "#" + t2);
+
+          const author = document.getElementById("authorInput").value.trim();
+          const caption = document.getElementById("captionInput").value.trim();
+          const avatar = "./圖片/地球.png";
+
+          let artworkUrl = "";
+
+          if (sb) {
+            const ext = (file.name.split(".").pop() || "png").toLowerCase();
+            const filePath = Date.now() + "_" + Math.random().toString(36).slice(2, 8) + "." + ext;
+
+            const { error: uploadErr } = await sb.storage
+              .from(STORAGE_BUCKET)
+              .upload(filePath, file);
+
+            if (uploadErr) throw uploadErr;
+
+            const { data: publicData } = sb.storage
+              .from(STORAGE_BUCKET)
+              .getPublicUrl(filePath);
+
+            artworkUrl = publicData.publicUrl;
+
+            const { error: insertErr } = await sb
+              .from("posts")
+              .insert([{
+                author: author,
+                avatar: avatar,
+                artwork_url: artworkUrl,
+                tags: tags,
+                caption: caption
+              }]);
+
+            if (insertErr) throw insertErr;
+
+            await loadCloudPosts();
+          } else {
+            artworkUrl = await new Promise(function (resolve) {
+              const reader = new FileReader();
+              reader.onload = function (ev) { resolve(ev.target.result); };
+              reader.readAsDataURL(file);
+            });
+            posts.unshift({
+              author: author,
+              avatar: avatar,
+              artwork_url: artworkUrl,
+              tags: tags,
+              caption: caption
+            });
+            render();
+          }
+
+          document.getElementById("searchInput").value = "";
+          searchQuery = "";
+          pageIndex = 0;
+          render();
+          document.getElementById("postForm").reset();
+          document.getElementById("postModal").classList.remove("open");
+        } catch (err) {
+          alert("發佈失敗，請檢查 Supabase 設定與權限：" + (err.message || err));
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "發佈貼文";
+        }
+      });
+
+      loadCloudPosts();
+    })();
+  </script>
+</body>
+</html>
